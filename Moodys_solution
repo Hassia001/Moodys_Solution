@@ -1,0 +1,65 @@
+import random
+NumberGrid = list[list[int]]
+def  find_greatest_product_of_contiguous_integers(grid: NumberGrid, contiguous_integers: int) -> int:
+    max_product = 0
+    rows = len(grid)
+    cols = len(grid[0]) if rows > 0 else 0
+
+    # Check horizontal products
+    for r in range(rows): # for each row
+        for c in range(cols - contiguous_integers + 1): #for each column in that row where a contiguous sequence can fit
+            product = 1 # initialize the product for the current sequence. We use 1 because of the multiplicative identity rule
+            for i in range(contiguous_integers): # for each integer in the contiguous sequence
+                product *= grid[r][c + i] # multiply the current integer to the product
+            max_product = max(max_product, product) # update max_product if the current product is greater
+
+    # Check vertical products as done in horizontal
+    for r in range(rows - contiguous_integers + 1): 
+        for c in range(cols):
+            product = 1
+            for i in range(contiguous_integers):
+                product *= grid[r + i][c]
+            max_product = max(max_product, product)
+
+    # Check diagonal (top-left to bottom-right) products and repeat the same process
+    for r in range(rows - contiguous_integers + 1):
+        for c in range(cols - contiguous_integers + 1):
+            product = 1
+            for i in range(contiguous_integers):
+                product *= grid[r + i][c + i]
+            max_product = max(max_product, product)
+
+    # Check diagonal (top-right to bottom-left) products and repeat the same process
+    for r in range(rows - contiguous_integers + 1):
+        for c in range(contiguous_integers - 1, cols):
+            product = 1
+            for i in range(contiguous_integers):
+                product *= grid[r + i][c - i]
+            max_product = max(max_product, product)
+
+    return max_product
+
+# function to create a random grid for testing purposes
+def create_random_grid(rows: int, cols: int, min_val: int = 1, max_val: int = 99) -> NumberGrid:
+
+    grid = [[random.randint(min_val, max_val) for _ in range(cols)] for _ in range(rows)]
+    return grid
+
+def main():
+    
+    rows, cols = 10, 10 # dimensions of the grid
+    contiguous_integers = 4
+
+    # Generate random grid
+    grid = create_random_grid(rows, cols, 1, 9)
+    
+    # Print the generated grid
+    for row in grid:
+        print(row)
+
+    contiguous_integers = 4
+    result = find_greatest_product_of_contiguous_integers(grid, contiguous_integers)
+    print(f"The greatest product of {contiguous_integers} contiguous integers in the grid is: {result}")
+
+if __name__ == "__main__":
+    main()
