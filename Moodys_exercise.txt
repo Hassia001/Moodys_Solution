@@ -1,0 +1,24 @@
+1) How many different combinations are there of three adjacent numbers in the same direction (up, down, left, right or diagonally) in the 10 x 10 grid? 
+
+Response:
+	Count 3 adjacent sequences in each direction of a 10x10 grid:
+		horizontal (left--> right and right--left): 10-3+1 = 8 distinct adjacent sequences in each row; therefore 10x8 = 80 adjacent sequences in total
+		Vertical (up--> down and down --> up): 10-3+1 =8 distinct adjacent sequences in each column; therefore 10x8 = 80 adjacent sequences in total
+
+		diagonal (down--> right and up--> left) : 10-3+1 = 8 distinct adjacent sequences in each direction; there are 8 possible directions; therefore 8x8 = 64 adjacent sequences in total
+		diagonal (down--> right and up--> left) : 10-3+1 = 8 distinct adjacent sequences in each direction; there are 8 possible directions; therefore 8x8 = 64 adjacent sequences in total
+	Total combination = 80x2 + 64x 2 = 160 + 128 = 288 combinations
+ 
+
+2) What is the greatest product of three adjacent numbers in the same direction (up, down, left, right or diagonally) in the 10 x 10 grid? 
+
+Response:
+	Scan every 3 adjacent sequences in each direction (horizontal, vertical, diagonal down-right, diagonal down-left):
+		Horizontal: r=1..10, c=1..8 → triple (r,c),(r,c+1),(r,c+2)
+		Vertical: r=1..8, c=1..10 → triple (r,c),(r+1,c),(r+2,c)
+		Diagonal down-right: r=1..8, c=1..8 → triple (r,c),(r+1,c+1),(r+2,c+2)
+		Diagonal down-left: r=1..8, c=3..10 → triple (r,c),(r+1,c−1),(r+2,c−2), with r stading for row and c standing for column
+	Compute the product for each triple and keep the maximum:
+		The largest product found is on a diagonal down-right starting at row 4 and column 3 with the three numbers 95, 71, and 99 	Compute:
+		95x71x99 = 667755
+	Max product = 667755
